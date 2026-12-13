@@ -66,9 +66,10 @@ export default function Home() {
 
       <main>
         <section id="inicio" className="hero">
-          <div className="hero-media" style={{ backgroundImage: "url(/media/hero.jpg)" }}>
-            <div className="hero-blur" />
-            <video src="/media/hero.mp4" poster="/media/hero.jpg" autoPlay muted loop playsInline preload="auto" />
+          <div className="hero-media">
+            <video className="hs hs-l" src="/media/furo2.mp4" poster="/media/furo2.jpg" autoPlay muted loop playsInline preload="metadata" />
+            <video className="hs hs-c" src="/media/hero.mp4" poster="/media/hero.jpg" autoPlay muted loop playsInline preload="auto" />
+            <video className="hs hs-r" src="/media/colecao.mp4" poster="/media/colecao.jpg" autoPlay muted loop playsInline preload="metadata" />
             <div className="hero-wash" />
           </div>
           <h2 className="hero-title">

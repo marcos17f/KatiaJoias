@@ -41,10 +41,10 @@ section { position: relative; }
 
 /* hero */
 .hero { background: var(--bg); height: 100svh; min-height: 620px; overflow: hidden; }
-.hero-media { position: absolute; inset: 0; background: center / cover no-repeat; }
-.hero-blur { position: absolute; inset: 0; backdrop-filter: blur(48px) brightness(0.85); }
-.hero-media video { position: relative; object-fit: cover; width: 100%; height: 100%; }
-@media (min-aspect-ratio: 1/1) { .hero-media video { object-fit: contain; } }
+.hero-media { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 3px; background: var(--ink); overflow: hidden; }
+.hero-media video { object-fit: cover; width: 100%; height: 100%; }
+.hero-media .hs-c { object-position: center 18%; }
+@media (max-width: 900px) { .hero-media { grid-template-columns: 1fr; } .hs-l, .hs-r { display: none; } }
 .hero-wash { background: linear-gradient(#00000047, #0000000d 45%, #0000004d); position: absolute; inset: 0; }
 .hero-title { left: var(--pad); z-index: 2; color: #fdfcf8; text-transform: uppercase; font-size: clamp(2.2rem, 6.4vw, 6.6rem); line-height: 0.95; position: absolute; bottom: 34vh; }
 .hero-title .ln { margin-top: -0.16em; padding-top: 0.16em; display: block; overflow: hidden; }
