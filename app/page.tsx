@@ -42,7 +42,7 @@ function Word({ text }: { text: string }) {
 function Pill({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <a className="pill" href={href} target="_blank" rel="noopener noreferrer">
-      {children} <i>+</i>
+      {children}<i aria-hidden="true">↗</i>
     </a>
   );
 }
@@ -76,7 +76,7 @@ export default function Home() {
             <span className="ln"><span>Joias</span></span>
             <span className="ln"><span>e Piercing</span></span>
           </h2>
-          <a className="pill hero-pill" href="#sobre">Conhecer <i>+</i></a>
+          <a className="pill hero-pill" href="#sobre">Conhecer<i aria-hidden="true">↗</i></a>
           <span className="bracket hero-scroll">[ Role para explorar ]</span>
           <span className="bracket hero-note">Bom Jesus<br />Piauí</span>
           <h1 className="hero-word" aria-label="Kátia"><Word text="Kátia" /></h1>
@@ -139,7 +139,7 @@ export default function Home() {
                     <small>{p.tipo}</small>
                   </div>
                   <a className="mini" href={wa(`Olá! Quero saber mais sobre ${p.nome.toLowerCase()} da Kátia Moura Joias.`)} target="_blank" rel="noopener noreferrer">
-                    Perguntar <i>+</i>
+                    Perguntar<i aria-hidden="true">↗</i>
                   </a>
                 </div>
               </article>
