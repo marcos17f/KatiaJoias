@@ -13,6 +13,13 @@ const pecas = [
   { cls: "c5", nome: "Colares", tipo: "Joias", img: "colar-vitrine-2" },
 ];
 
+const linha = [
+  ["2024", "A loja ganha endereço próprio em Bom Jesus - PI."],
+  ["2025", "Body piercer especializada: perfuração humanizada, com pinça e materiais estéreis."],
+  ["2025", "Conclui o curso de lobuloplastia não cirúrgica."],
+  ["2026", "Renova a loja para receber você com ainda mais carinho."],
+];
+
 const servicos = [
   ["01", "Perfuração humanizada", "Atendimento acolhedor, com técnica de pinça e materiais seguros."],
   ["02", "Projeto auricular", "Curadoria de piercings para compor sua orelha com harmonia."],
@@ -43,12 +50,14 @@ function Pill({ href, children }: { href: string; children: React.ReactNode }) {
 export default function Home() {
   return (
     <>
+      <a className="corner-logo" href="#inicio" aria-label="Kátia Moura Joias, início">
+        <Image src="/logo-ka-mono.png" alt="Kátia Moura Joias e Body Piercing" width={300} height={192} priority />
+      </a>
       <div className="dk-wrap">
         <nav className="dk" aria-label="Principal">
-          <a className="dk-brand" href="#inicio">Kátia Moura</a>
           <a className="dk-tab" href="#joias">Joias</a>
           <a className="dk-tab" href="#perfuracao">Perfuração</a>
-          <a className="dk-tab" href="#sobre">Sobre</a>
+          <a className="dk-tab" href="#katia">Sobre</a>
           <a className="dk-cta" href={wa("Olá! Quero agendar meu atendimento na Kátia Moura Joias.")} target="_blank" rel="noopener noreferrer">
             Agendar
           </a>
@@ -57,7 +66,8 @@ export default function Home() {
 
       <main>
         <section id="inicio" className="hero">
-          <div className="hero-media">
+          <div className="hero-media" style={{ backgroundImage: "url(/media/hero.jpg)" }}>
+            <div className="hero-blur" />
             <video src="/media/hero.mp4" poster="/media/hero.jpg" autoPlay muted loop playsInline preload="auto" />
             <div className="hero-wash" />
           </div>
@@ -80,7 +90,31 @@ export default function Home() {
           </p>
           <Image className="float f1" src="/img/orelha-1.webp" alt="" width={260} height={460} />
           <Image className="float f2" src="/img/colar-ondas.webp" alt="" width={220} height={390} />
-          <Image className="float f3" src="/img/katia-2.webp" alt="" width={200} height={355} />
+          <Image className="float f3" src="/img/katia-azul.webp" alt="" width={200} height={355} />
+        </section>
+
+        <section id="katia" className="katia">
+          <div className="katia-photos">
+            <div className="katia-main"><Image src="/img/katia-piercer.webp" alt="Kátia Moura, body piercer" fill sizes="(min-width: 900px) 40vw, 90vw" /></div>
+            <div className="katia-sec"><Image src="/img/katia-azul.webp" alt="Kátia Moura na loja" fill sizes="(min-width: 900px) 20vw, 40vw" /></div>
+          </div>
+          <div className="katia-txt">
+            <span className="bracket" data-reveal>[ Kátia Moura ]</span>
+            <h2 data-reveal>Uma mulher de fé, com um sonho que virou loja</h2>
+            <p data-reveal>
+              Tudo começou com uma moto, uma maleta e um grande sonho. Kátia ia de casa em casa levando beleza e
+              autoestima para as mulheres. Do porta-malas da moto para a própria joalheria, a jornada continua.
+            </p>
+            <blockquote data-reveal>
+              “Cada joia que escolho para minha loja carrega essa energia: o poder de elevar sua autoestima, de
+              lembrar quem você é e de fazer você brilhar ainda mais.”
+            </blockquote>
+            <ul className="timeline">
+              {linha.map(([ano, texto]) => (
+                <li key={texto} data-reveal><b>{ano}</b><span>{texto}</span></li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section id="joias" className="joalheria">
@@ -114,11 +148,10 @@ export default function Home() {
 
         <section id="tradicao" className="tradicao">
           <div className="tr-txt">
-            <span className="bracket" data-reveal>[ História ]</span>
-            <h2 data-reveal>Tudo começou com uma moto, uma maleta e um sonho</h2>
+            <span className="bracket" data-reveal>[ Hoje ]</span>
+            <h2 data-reveal>Há dois anos fazendo parte da história de muitas mulheres</h2>
             <p data-reveal>
-              Kátia levava beleza de casa em casa. Hoje, a Kátia Moura Joias tem espaço próprio em Bom Jesus,
-              com atendimento feito com fé, cuidado e dedicação.
+              Elevando a autoestima e tornando momentos ainda mais especiais, com joias escolhidas uma a uma e o mesmo propósito de sempre: fazer você se sentir única.
             </p>
             <Pill href={wa("Olá! Quero conhecer a Kátia Moura Joias.")}>Conhecer a loja</Pill>
           </div>
@@ -161,20 +194,50 @@ export default function Home() {
       </main>
 
       <footer className="footer" id="contato">
-        <div className="f-cols">
-          <div><h4>Loja</h4><p>Bom Jesus - PI</p></div>
-          <div>
-            <h4>Atendimento</h4>
-            <a href={wa("Olá! Vim pelo site da Kátia Moura Joias.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <p className="dim">Joias e body piercing</p>
-          </div>
-          <div>
-            <h4>Siga</h4>
-            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">@katiamoura.joias</a>
+        <div className="footer-dots" aria-hidden="true" />
+        <div className="footer-panel" data-reveal>
+          <div className="footer-grid">
+            <div>
+              <Image className="footer-logo" src="/logo-ka.png" alt="Kátia Moura Joias e Body Piercing" width={500} height={357} />
+              <p className="footer-tag">Joias, semijoias e presentes especiais, com perfuração humanizada em Bom Jesus - PI.</p>
+              <div className="footer-social">
+                <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
+                </a>
+                <a href={wa("Olá! Vim pelo site da Kátia Moura Joias.")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4zM9 10c0 3 2 5 5 5l1.5-1.5-2-1-1 .8c-.8-.4-1.4-1-1.8-1.8l.8-1-1-2z" /></svg>
+                </a>
+              </div>
+              <p className="footer-copy">© Kátia Moura Joias e Body Piercing. Todos os direitos reservados.</p>
+              <p className="footer-credit">Desenvolvido por <b>MarcosLab</b></p>
+            </div>
+            <nav aria-label="Joias">
+              <p>Joias</p>
+              <ul>
+                <li><a href="#joias">Pulseiras</a></li>
+                <li><a href="#joias">Brincos</a></li>
+                <li><a href="#joias">Relógios</a></li>
+                <li><a href="#joias">Colares</a></li>
+              </ul>
+            </nav>
+            <nav aria-label="Perfuração">
+              <p>Perfuração</p>
+              <ul>
+                <li><a href="#perfuracao">Perfuração humanizada</a></li>
+                <li><a href="#perfuracao">Projeto auricular</a></li>
+                <li><a href="#perfuracao">Lobuloplastia</a></li>
+              </ul>
+            </nav>
+            <div>
+              <p>Contato</p>
+              <ul>
+                <li><a href={wa("Olá! Quero agendar meu atendimento.")} target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a></li>
+                <li><a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">@katiamoura.joias</a></li>
+                <li>Bom Jesus - PI</li>
+              </ul>
+            </div>
           </div>
         </div>
-        <div className="f-line"><span>© Kátia Moura Joias e Body Piercing</span><span>Bom Jesus · PI</span></div>
-        <div className="f-word" aria-hidden="true"><Word text="Kátia" /></div>
       </footer>
 
       <WhatsApp />

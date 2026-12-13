@@ -47,7 +47,7 @@ export default function Effects() {
         }),
       );
 
-      gsap.utils.toArray<HTMLElement>(".peca-media, .tr-strip, .sm").forEach((el) =>
+      gsap.utils.toArray<HTMLElement>(".peca-media, .tr-strip, .sm, .katia-main, .katia-sec").forEach((el) =>
         gsap.fromTo(
           el,
           { clipPath: "inset(0 0 100% 0)" },
@@ -69,14 +69,6 @@ export default function Effects() {
           onUpdate: () => (el.textContent = String(Math.round(n.v))),
           scrollTrigger: { trigger: el, start: "top 90%" },
         });
-      });
-
-      gsap.from(".f-word .l", {
-        yPercent: 110,
-        duration: 1.2,
-        ease: "power4.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: ".f-word", start: "top 95%" },
       });
     });
 
