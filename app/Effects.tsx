@@ -18,7 +18,35 @@ export default function Effects() {
       }),
     );
 
+    // text roll: duplica o texto do botao (idempotente)
+    document.querySelectorAll<HTMLElement>(".pill, .mini, .dk-cta").forEach((b) => {
+      const t = [...b.childNodes].find((n) => n.nodeType === 3 && n.textContent?.trim());
+      if (!t) return;
+      const r = document.createElement("span");
+      r.className = "roll";
+      r.setAttribute("aria-label", t.textContent!.trim());
+      r.innerHTML = `<span aria-hidden="true">${t.textContent}</span><span aria-hidden="true">${t.textContent}</span>`;
+      b.replaceChild(r, t);
+    });
+
     const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference) and (hover: hover)", () => {
+      const offs: (() => void)[] = [];
+      document.querySelectorAll<HTMLElement>(".pill, .mini, .dk-cta").forEach((b) => {
+        const x = gsap.quickTo(b, "x", { duration: 0.5, ease: "power3.out" });
+        const y = gsap.quickTo(b, "y", { duration: 0.5, ease: "power3.out" });
+        const move = (ev: MouseEvent) => {
+          const r = b.getBoundingClientRect();
+          x((ev.clientX - r.left - r.width / 2) * 0.3);
+          y((ev.clientY - r.top - r.height / 2) * 0.4);
+        };
+        const leave = () => (x(0), y(0));
+        b.addEventListener("mousemove", move);
+        b.addEventListener("mouseleave", leave);
+        offs.push(() => (b.removeEventListener("mousemove", move), b.removeEventListener("mouseleave", leave)));
+      });
+      return () => offs.forEach((f) => f());
+    });
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const hero = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
 

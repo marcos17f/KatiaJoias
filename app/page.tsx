@@ -1,4 +1,5 @@
 import Image from "next/image";
+import DockNav from "./DockNav";
 import Effects from "./Effects";
 import WhatsApp from "./WhatsApp";
 
@@ -53,16 +54,35 @@ export default function Home() {
       <a className="corner-logo" href="#inicio" aria-label="Kátia Moura Joias, início">
         <Image src="/logo-ka-mono.png" alt="Kátia Moura Joias e Body Piercing" width={300} height={192} priority />
       </a>
-      <div className="dk-wrap">
-        <nav className="dk" aria-label="Principal">
-          <a className="dk-tab" href="#joias">Joias</a>
-          <a className="dk-tab" href="#perfuracao">Perfuração</a>
-          <a className="dk-tab" href="#katia">Sobre</a>
-          <a className="dk-cta" href={wa("Olá! Quero agendar meu atendimento na Kátia Moura Joias.")} target="_blank" rel="noopener noreferrer">
-            Agendar
-          </a>
-        </nav>
-      </div>
+      <DockNav
+        tabs={[
+          {
+            label: "Joias",
+            panel: {
+              type: "split",
+              items: [
+                { title: "Colares", desc: "Elos, pingentes e correntes", href: "#joias", img: "/img/colar-vitrine-2.webp" },
+                { title: "Brincos", desc: "Argolas e peças delicadas", href: "#joias", img: "/img/brinco-dourado.webp" },
+                { title: "Pulseiras", desc: "Para o dia a dia e presentes", href: "#joias", img: "/img/pulseiras.webp" },
+                { title: "Relógios", desc: "Relojoaria e semijoias", href: "#joias", img: "/img/relogio-1.webp" },
+              ],
+            },
+          },
+          {
+            label: "Perfuração",
+            panel: {
+              type: "cards",
+              items: [
+                { title: "Humanizada", desc: "Pinça e materiais estéreis", href: "#perfuracao", img: "/img/katia-piercer.webp" },
+                { title: "Projeto auricular", desc: "Orelha pensada para você", href: "#perfuracao", img: "/img/orelha-7.webp" },
+                { title: "Titânio", desc: "Joias hipoalergênicas", href: "#perfuracao", img: "/img/orelha-3.webp" },
+              ],
+            },
+          },
+          { label: "Sobre", href: "#katia" },
+        ]}
+        cta={{ label: "Agendar", href: wa("Olá! Quero agendar meu atendimento na Kátia Moura Joias."), external: true }}
+      />
 
       <main>
         <section id="inicio" className="hero">
