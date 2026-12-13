@@ -1,47 +1,41 @@
 import Image from "next/image";
+import Effects from "./Effects";
+import WhatsApp from "./WhatsApp";
 
-const WHATSAPP = "https://wa.me/5589981375207";
+const wa = (msg: string) => `https://wa.me/5589981375207?text=${encodeURIComponent(msg)}`;
 const INSTAGRAM = "https://www.instagram.com/katiamoura.joias/";
 
-const colecao = [
-  "colar-vitrine-2", "pulseiras", "aneis", "colar-ondas",
-  "colar-elos", "pingente", "brinco-dourado", "joias-vermelho",
-];
-const orelhas = [
-  "orelha-1", "orelha-3", "orelha-7", "orelha-5", "orelha-8", "orelha-10",
-];
-const servicos = [
-  ["Perfuração humanizada", "Atendimento acolhedor, técnica com pinça e materiais seguros."],
-  ["Projeto auricular", "Curadoria de piercings para compor sua orelha com harmonia."],
-  ["Lobuloplastia não cirúrgica", "Reparo de lóbulo com cuidado, segurança e sem cirurgia."],
-  ["Joias e semijoias", "Peças, relógios e presentes especiais para cada momento."],
+const pecas = [
+  { cls: "c1", nome: "Pulseiras", tipo: "Joias", video: "pecas" },
+  { cls: "c2", nome: "Brincos", tipo: "Joias", video: "argolas" },
+  { cls: "c3", nome: "Relógios", tipo: "Relojoaria", video: "relogios" },
+  { cls: "c4", nome: "Vitrine", tipo: "Semijoias", video: "colecao" },
+  { cls: "c5", nome: "Colares", tipo: "Joias", img: "colar-vitrine-2" },
 ];
 
-function Photo({ name, alt, className = "" }: { name: string; alt: string; className?: string }) {
+const servicos = [
+  ["01", "Perfuração humanizada", "Atendimento acolhedor, com técnica de pinça e materiais seguros."],
+  ["02", "Projeto auricular", "Curadoria de piercings para compor sua orelha com harmonia."],
+  ["03", "Lobuloplastia", "Reparo de lóbulo não cirúrgico, com cuidado e segurança."],
+  ["04", "Joias em titânio", "Peças hipoalergênicas para cicatrizar bem e brilhar."],
+];
+
+function Word({ text }: { text: string }) {
   return (
-    <div className={`relative overflow-hidden bg-cream ${className}`}>
-      <Image
-        src={`/img/${name}.webp`}
-        alt={alt}
-        fill
-        sizes="(min-width: 1024px) 25vw, 50vw"
-        className="object-cover transition-transform duration-700 hover:scale-105"
-      />
-    </div>
+    <>
+      {[...text].map((c, i) => (
+        <span className="mask" key={i}>
+          <span className="l" aria-hidden="true">{c}</span>
+        </span>
+      ))}
+    </>
   );
 }
 
-function Cta({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+function Pill({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a
-      href={WHATSAPP}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`inline-block px-8 py-3 text-sm uppercase tracking-[0.2em] transition-colors ${
-        light ? "bg-cream text-wine hover:bg-white" : "bg-wine text-cream hover:bg-ink"
-      }`}
-    >
-      {children}
+    <a className="pill" href={href} target="_blank" rel="noopener noreferrer">
+      {children} <i>+</i>
     </a>
   );
 }
@@ -49,102 +43,142 @@ function Cta({ children, light = false }: { children: React.ReactNode; light?: b
 export default function Home() {
   return (
     <>
-      <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 py-5 text-cream md:px-12">
-        <span className="font-serif text-2xl tracking-wide">Kátia Moura</span>
-        <nav className="hidden gap-8 text-sm uppercase tracking-[0.2em] md:flex">
-          <a href="#colecao">Coleção</a>
-          <a href="#perfuracao">Perfuração</a>
-          <a href="#sobre">A loja</a>
-          <a href="#contato">Contato</a>
+      <div className="dk-wrap">
+        <nav className="dk" aria-label="Principal">
+          <a className="dk-brand" href="#inicio">Kátia Moura</a>
+          <a className="dk-tab" href="#joias">Joias</a>
+          <a className="dk-tab" href="#perfuracao">Perfuração</a>
+          <a className="dk-tab" href="#sobre">Sobre</a>
+          <a className="dk-cta" href={wa("Olá! Quero agendar meu atendimento na Kátia Moura Joias.")} target="_blank" rel="noopener noreferrer">
+            Agendar
+          </a>
         </nav>
-      </header>
+      </div>
 
-      <section className="relative flex min-h-[92vh] items-end">
-        <Image src="/img/colar-vitrine.webp" alt="Colares dourados na vitrine" fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-ink/40" />
-        <div className="relative max-w-2xl px-6 pb-16 text-cream md:px-12 md:pb-24">
-          <p className="mb-4 text-sm uppercase tracking-[0.3em]">Joias · Semijoias · Body Piercing</p>
-          <h1 className="font-serif text-5xl leading-tight md:text-7xl">
-            Joias que contam a sua <em>história</em>
-          </h1>
-          <div className="mt-8">
-            <Cta light>Peça pelo WhatsApp</Cta>
+      <main>
+        <section id="inicio" className="hero">
+          <div className="hero-media">
+            <video src="/media/hero.mp4" poster="/media/hero.jpg" autoPlay muted loop playsInline preload="auto" />
+            <div className="hero-wash" />
           </div>
-        </div>
-      </section>
+          <h2 className="hero-title">
+            <span className="ln"><span>Joias</span></span>
+            <span className="ln"><span>e Piercing</span></span>
+          </h2>
+          <a className="pill hero-pill" href="#sobre">Conhecer <i>+</i></a>
+          <span className="bracket hero-scroll">[ Role para explorar ]</span>
+          <span className="bracket hero-note">Bom Jesus<br />Piauí</span>
+          <h1 className="hero-word" aria-label="Kátia"><Word text="Kátia" /></h1>
+        </section>
 
-      <section id="colecao" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <h2 className="text-center font-serif text-4xl md:text-5xl">Nossa coleção</h2>
-        <p className="mx-auto mt-4 max-w-xl text-center text-ink/70">
-          Colares, pulseiras, anéis e brincos escolhidos com carinho para presentear ou se presentear.
-        </p>
-        <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          {colecao.map((n) => (
-            <Photo key={n} name={n} alt="Joia da coleção Kátia Moura" className="aspect-[4/5]" />
-          ))}
-        </div>
-      </section>
-
-      <section id="perfuracao" className="bg-wine py-20 text-cream md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="text-center font-serif text-4xl md:text-5xl">Perfuração humanizada</h2>
-          <p className="mx-auto mt-4 max-w-xl text-center text-cream/80">
-            Segurança, técnica e acolhimento em cada atendimento. Monte o seu projeto auricular.
+        <section id="sobre" className="sobre">
+          <span className="bracket" data-reveal>[ Sobre ]</span>
+          <h2 data-reveal>Joias com alma, cuidado em cada detalhe</h2>
+          <p className="sobre-p" data-reveal>
+            Joias, semijoias e presentes especiais, com perfuração humanizada e lobuloplastia não cirúrgica,
+            em um espaço pensado para você.
           </p>
-          <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-4">
-            {orelhas.map((n) => (
-              <Photo key={n} name={n} alt="Projeto auricular com piercings" className="aspect-[3/4]" />
+          <Image className="float f1" src="/img/orelha-1.webp" alt="" width={260} height={460} />
+          <Image className="float f2" src="/img/colar-ondas.webp" alt="" width={220} height={390} />
+          <Image className="float f3" src="/img/katia-2.webp" alt="" width={200} height={355} />
+        </section>
+
+        <section id="joias" className="joalheria">
+          <div className="sec-head">
+            <span className="bracket" data-reveal>[ Joias ]</span>
+            <h2 data-reveal>Joias, relógios e <em>presentes.</em></h2>
+          </div>
+          <div className="jgrid">
+            {pecas.map((p) => (
+              <article key={p.nome} className={`peca ${p.cls}`}>
+                <div className="peca-media">
+                  {p.video ? (
+                    <video src={`/media/${p.video}.mp4`} poster={`/media/${p.video}.jpg`} muted loop playsInline preload="none" data-lazy />
+                  ) : (
+                    <Image src={`/img/${p.img}.webp`} alt={p.nome} fill sizes="50vw" />
+                  )}
+                </div>
+                <div className="peca-meta">
+                  <div>
+                    <strong>{p.nome}</strong>
+                    <small>{p.tipo}</small>
+                  </div>
+                  <a className="mini" href={wa(`Olá! Quero saber mais sobre ${p.nome.toLowerCase()} da Kátia Moura Joias.`)} target="_blank" rel="noopener noreferrer">
+                    Perguntar <i>+</i>
+                  </a>
+                </div>
+              </article>
             ))}
           </div>
-          <div className="mt-16 grid gap-10 md:grid-cols-4">
-            {servicos.map(([titulo, texto]) => (
-              <div key={titulo} className="border-t border-gold pt-5">
-                <h3 className="font-serif text-2xl">{titulo}</h3>
-                <p className="mt-2 text-sm text-cream/80">{texto}</p>
+        </section>
+
+        <section id="tradicao" className="tradicao">
+          <div className="tr-txt">
+            <span className="bracket" data-reveal>[ História ]</span>
+            <h2 data-reveal>Tudo começou com uma moto, uma maleta e um sonho</h2>
+            <p data-reveal>
+              Kátia levava beleza de casa em casa. Hoje, a Kátia Moura Joias tem espaço próprio em Bom Jesus,
+              com atendimento feito com fé, cuidado e dedicação.
+            </p>
+            <Pill href={wa("Olá! Quero conhecer a Kátia Moura Joias.")}>Conhecer a loja</Pill>
+          </div>
+          <div className="tr-strip">
+            <video src="/media/auricular.mp4" poster="/media/auricular.jpg" muted loop playsInline preload="none" data-lazy />
+          </div>
+          <dl className="tr-nums">
+            <div><dt><b style={{ fontWeight: 400 }} data-count="2">2</b> <span>anos</span></dt><dd>de loja física em Bom Jesus</dd></div>
+            <div><dt>2 em 1</dt><dd>Joias e body piercing</dd></div>
+            <div><dt><b style={{ fontWeight: 400 }} data-count="5">5</b> <span>mil+</span></dt><dd>seguidoras no Instagram</dd></div>
+          </dl>
+        </section>
+
+        <section id="perfuracao" className="salao">
+          <span className="bracket" data-reveal>[ Perfuração ]</span>
+          <h2 data-reveal>Segurança e acolhimento,<br /><em>do começo ao fim.</em></h2>
+          <div className="servicos">
+            {servicos.map(([n, t, d]) => (
+              <div className="servico" key={n} data-reveal>
+                <span>{n}</span>
+                <strong>{t}</strong>
+                <p>{d}</p>
               </div>
             ))}
           </div>
-          <div className="mt-14 text-center">
-            <Cta light>Agendar meu atendimento</Cta>
+          <div className="salao-media">
+            <div className="sm">
+              <video src="/media/furo2.mp4" poster="/media/furo2.jpg" muted loop playsInline preload="none" data-lazy />
+            </div>
+            <div className="sm">
+              <Image src="/img/orelha-7.webp" alt="Projeto auricular" fill sizes="33vw" />
+            </div>
+            <div className="assinatura">
+              <span className="bracket">[ Projeto auricular ]</span>
+              <p>Cada orelha é única e merece um projeto pensado para ela.</p>
+              <Pill href={wa("Olá! Quero agendar minha perfuração.")}>Agendar</Pill>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer" id="contato">
+        <div className="f-cols">
+          <div><h4>Loja</h4><p>Bom Jesus - PI</p></div>
+          <div>
+            <h4>Atendimento</h4>
+            <a href={wa("Olá! Vim pelo site da Kátia Moura Joias.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <p className="dim">Joias e body piercing</p>
+          </div>
+          <div>
+            <h4>Siga</h4>
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">@katiamoura.joias</a>
           </div>
         </div>
-      </section>
-
-      <section id="sobre" className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-20 md:grid-cols-2 md:py-28">
-        <Photo name="katia-1" alt="Kátia Moura na loja" className="aspect-[4/5]" />
-        <div>
-          <h2 className="font-serif text-4xl md:text-5xl">Tudo começou com um sonho</h2>
-          <p className="mt-6 leading-relaxed text-ink/80">
-            Kátia começou levando beleza de casa em casa, com uma moto e uma maleta. Hoje, a Kátia Moura Joias
-            tem espaço próprio em Bom Jesus - PI, onde você encontra joias, semijoias, relógios, presentes
-            especiais e o serviço de body piercing com cuidado e segurança.
-          </p>
-          <div className="mt-8 grid grid-cols-2 gap-3">
-            <Photo name="loja-2" alt="Interior da loja" className="aspect-square" />
-            <Photo name="loja-1" alt="Espaço de atendimento" className="aspect-square" />
-          </div>
-        </div>
-      </section>
-
-      <section id="contato" className="bg-ink py-20 text-center text-cream md:py-28">
-        <h2 className="font-serif text-4xl md:text-5xl">Venha nos visitar</h2>
-        <p className="mt-4 text-cream/80">📍 Bom Jesus - PI</p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Cta light>Chamar no WhatsApp</Cta>
-          <a
-            href={INSTAGRAM}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block border border-cream px-8 py-3 text-sm uppercase tracking-[0.2em] hover:bg-cream hover:text-ink"
-          >
-            @katiamoura.joias
-          </a>
-        </div>
-      </section>
-
-      <footer className="bg-ink py-6 text-center text-xs text-cream/50">
-        © Kátia Moura Joias e Body Piercing
+        <div className="f-line"><span>© Kátia Moura Joias e Body Piercing</span><span>Bom Jesus · PI</span></div>
+        <div className="f-word" aria-hidden="true"><Word text="Kátia" /></div>
       </footer>
+
+      <WhatsApp />
+      <Effects />
     </>
   );
 }
