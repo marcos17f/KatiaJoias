@@ -53,7 +53,7 @@ export default function Effects() {
       gsap.from(".hero-word .l", { yPercent: 110, duration: 1.2, ease: "power4.out", stagger: 0.07 });
       gsap.from(".hero-title .ln > span", { yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.12, delay: 0.3 });
       gsap.from(".hero-pill, .hero-note, .hero-scroll", { opacity: 0, duration: 1, delay: 1, stagger: 0.1 });
-      gsap.to(".hero-media video", { scale: 1.15, ease: "none", scrollTrigger: hero });
+      gsap.to(".hero-media .hs", { scale: 1.15, ease: "none", scrollTrigger: hero });
       gsap.to(".hero-word", { yPercent: -28, ease: "none", scrollTrigger: hero });
       gsap.to(".hero-title", { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: hero });
 

@@ -1,10 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import DockNav from "./DockNav";
 import Effects from "./Effects";
 import WhatsApp from "./WhatsApp";
-
-const wa = (msg: string) => `https://wa.me/5589981375207?text=${encodeURIComponent(msg)}`;
-const INSTAGRAM = "https://www.instagram.com/katiamoura.joias/";
+import { DOCK_TABS, INSTAGRAM, wa } from "./data/catalog";
 
 const pecas = [
   { cls: "c1", nome: "Pulseiras", tipo: "Joias", video: "pecas" },
@@ -55,41 +54,16 @@ export default function Home() {
         <Image src="/logo-ka-mono.png" alt="Kátia Moura Joias e Body Piercing" width={300} height={192} priority />
       </a>
       <DockNav
-        tabs={[
-          {
-            label: "Joias",
-            panel: {
-              type: "split",
-              items: [
-                { title: "Colares", desc: "Elos, pingentes e correntes", href: "#joias", img: "/img/colar-vitrine-2.webp" },
-                { title: "Brincos", desc: "Argolas e peças delicadas", href: "#joias", img: "/img/brinco-dourado.webp" },
-                { title: "Pulseiras", desc: "Para o dia a dia e presentes", href: "#joias", img: "/img/pulseiras.webp" },
-                { title: "Relógios", desc: "Relojoaria e semijoias", href: "#joias", img: "/img/relogio-1.webp" },
-              ],
-            },
-          },
-          {
-            label: "Perfuração",
-            panel: {
-              type: "cards",
-              items: [
-                { title: "Humanizada", desc: "Pinça e materiais estéreis", href: "#perfuracao", img: "/img/katia-piercer.webp" },
-                { title: "Projeto auricular", desc: "Orelha pensada para você", href: "#perfuracao", img: "/img/orelha-7.webp" },
-                { title: "Titânio", desc: "Joias hipoalergênicas", href: "#perfuracao", img: "/img/orelha-3.webp" },
-              ],
-            },
-          },
-          { label: "Sobre", href: "#katia" },
-        ]}
+        tabs={DOCK_TABS}
         cta={{ label: "Agendar", href: wa("Olá! Quero agendar meu atendimento na Kátia Moura Joias."), external: true }}
       />
 
       <main>
         <section id="inicio" className="hero">
           <div className="hero-media">
-            <video className="hs hs-l" src="/media/furo2.mp4" poster="/media/furo2.jpg" autoPlay muted loop playsInline preload="metadata" />
-            <video className="hs hs-c" src="/media/hero.mp4" poster="/media/hero.jpg" autoPlay muted loop playsInline preload="auto" />
-            <video className="hs hs-r" src="/media/colecao.mp4" poster="/media/colecao.jpg" autoPlay muted loop playsInline preload="metadata" />
+            <Image className="hs hs-l" src="/img/logo-parede.webp" alt="Parede iluminada com a marca Kátia Moura Joias" width={900} height={1200} priority />
+            <Image className="hs hs-c" src="/img/colar-vitrine-2.webp" alt="Vitrine de colar, pulseira, anel e brincos dourados" width={1080} height={1080} priority />
+            <Image className="hs hs-r" src="/img/colar-vitrine.webp" alt="Conjunto escultural prateado na vitrine da loja" width={1080} height={1080} priority />
             <div className="hero-wash" />
           </div>
           <h2 className="hero-title">
@@ -139,9 +113,14 @@ export default function Home() {
         </section>
 
         <section id="joias" className="joalheria">
-          <div className="sec-head">
-            <span className="bracket" data-reveal>[ Joias ]</span>
-            <h2 data-reveal>Joias, relógios e <em>presentes.</em></h2>
+          <div className="sec-head sec-head-row">
+            <div>
+              <span className="bracket" data-reveal>[ Joias ]</span>
+              <h2 data-reveal>Joias, relógios e <em>presentes.</em></h2>
+            </div>
+            <Link className="pill" href="/catalogo">
+              Ver catálogo completo<i aria-hidden="true">↗</i>
+            </Link>
           </div>
           <div className="jgrid">
             {pecas.map((p) => (
