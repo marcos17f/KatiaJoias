@@ -55,8 +55,9 @@
 
 .dk-menubtn,.dk-mbody{display:none}
 @media(max-width:720px){
-  .dk-wrap{top:8px;padding:0 10px}
+  .dk-wrap{top:10px;padding:0 12px;justify-content:flex-end}
   .dk{font-size:12px}
+  .dk:not(.dk-mob) .dk-mbody{display:none}
   .dk.dk-mob{width:100%;border-radius:22px}
   .dk-bar{justify-content:space-between;gap:4px;flex-wrap:nowrap}
   .dk-brand{min-width:0;max-width:96px;padding:8px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -48,14 +48,16 @@ export default function Effects() {
       return () => offs.forEach((f) => f());
     });
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const hero = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
+      if (document.querySelector(".hero")) {
+        const hero = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
 
-      gsap.from(".hero-word .l", { yPercent: 110, duration: 1.2, ease: "power4.out", stagger: 0.07 });
-      gsap.from(".hero-title .ln > span", { yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.12, delay: 0.3 });
-      gsap.from(".hero-pill, .hero-note, .hero-scroll", { opacity: 0, duration: 1, delay: 1, stagger: 0.1 });
-      gsap.to(".hero-media .hs", { scale: 1.15, ease: "none", scrollTrigger: hero });
-      gsap.to(".hero-word", { yPercent: -28, ease: "none", scrollTrigger: hero });
-      gsap.to(".hero-title", { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: hero });
+        gsap.from(".hero-word .l", { yPercent: 110, duration: 1.2, ease: "power4.out", stagger: 0.07 });
+        gsap.from(".hero-title .ln > span", { yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.12, delay: 0.3 });
+        gsap.from(".hero-pill, .hero-note, .hero-scroll", { opacity: 0, duration: 1, delay: 1, stagger: 0.1 });
+        gsap.to(".hero-media .hs", { scale: 1.15, ease: "none", scrollTrigger: hero });
+        gsap.to(".hero-word", { yPercent: -28, ease: "none", scrollTrigger: hero });
+        gsap.to(".hero-title", { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: hero });
+      }
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) =>
         gsap.from(el, {
