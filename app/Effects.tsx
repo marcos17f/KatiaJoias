@@ -74,7 +74,7 @@ export default function Effects() {
           .to(".hero-word", { yPercent: -10, duration: 2 }, 0);
       }
 
-      gsap.to(".faixa-track", { xPercent: -50, duration: 30, ease: "none", repeat: -1 });
+      gsap.to(".faixa-track", { xPercent: -50, duration: 60, ease: "none", repeat: -1 });
       gsap.utils.toArray<HTMLElement>(".peca-media img, .peca-media video").forEach((el) =>
         gsap.fromTo(el, { yPercent: -7, scale: 1.14 }, { yPercent: 7, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } }),
       );
