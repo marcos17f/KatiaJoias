@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 
@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   description:
     "Joias, semijoias, relógios e presentes especiais. Perfuração humanizada e lobuloplastia não cirúrgica em Bom Jesus - PI.",
 };
+
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#f2e9d8" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

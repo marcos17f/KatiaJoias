@@ -49,15 +49,35 @@ export default function Effects() {
     });
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       if (document.querySelector(".hero")) {
-        const hero = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
-
         gsap.from(".hero-word .l", { yPercent: 110, duration: 1.2, ease: "power4.out", stagger: 0.07 });
         gsap.from(".hero-title .ln > span", { yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.12, delay: 0.3 });
         gsap.from(".hero-pill, .hero-note, .hero-scroll", { opacity: 0, duration: 1, delay: 1, stagger: 0.1 });
-        gsap.to(".hero-media .hs", { scale: 1.15, ease: "none", scrollTrigger: hero });
-        gsap.to(".hero-word", { yPercent: -28, ease: "none", scrollTrigger: hero });
-        gsap.to(".hero-title", { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: hero });
+        gsap.from(".hv-l, .hv-r", { y: 60, opacity: 0, duration: 1.2, ease: "power3.out", stagger: 0.15, delay: 0.5 });
+
+        // Vitrine: o cartão central abre até a tela inteira e as fotos laterais saem.
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: { trigger: ".hero", start: "top top", end: "+=170%", pin: true, scrub: 0.8, anticipatePin: 1 },
+          })
+          .fromTo(
+            ".hv-main",
+            { clipPath: window.innerWidth <= 900 ? "inset(16% 12% 36% 12% round 18px)" : "inset(18% 30% 22% 30% round 20px)" },
+            { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 2 },
+            0,
+          )
+          .fromTo(".hv-main img", { scale: 1.35 }, { scale: 1, duration: 2.2 }, 0)
+          .to(".hv-l", { xPercent: -140, rotate: -6, opacity: 0, duration: 1.4 }, 0)
+          .to(".hv-r", { xPercent: 140, rotate: 6, opacity: 0, duration: 1.4 }, 0)
+          .fromTo(".hero-wash", { opacity: 0.2 }, { opacity: 1, duration: 2 }, 0)
+          .to(".hero-title", { yPercent: -18, duration: 2 }, 0)
+          .to(".hero-word", { yPercent: -10, duration: 2 }, 0);
       }
+
+      gsap.to(".faixa-track", { xPercent: -50, duration: 30, ease: "none", repeat: -1 });
+      gsap.utils.toArray<HTMLElement>(".peca-media img, .peca-media video").forEach((el) =>
+        gsap.fromTo(el, { yPercent: -7, scale: 1.14 }, { yPercent: 7, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } }),
+      );
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) =>
         gsap.from(el, {

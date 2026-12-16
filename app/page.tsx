@@ -61,10 +61,16 @@ export default function Home() {
       <main>
         <section id="inicio" className="hero">
           <div className="hero-media">
-            <Image className="hs hs-l" src="/img/logo-parede.webp" alt="Parede iluminada com a marca Kátia Moura Joias" width={900} height={1200} priority />
-            <Image className="hs hs-c" src="/img/colar-vitrine-2.webp" alt="Vitrine de colar, pulseira, anel e brincos dourados" width={1080} height={1080} priority />
-            <Image className="hs hs-r" src="/img/colar-vitrine.webp" alt="Conjunto escultural prateado na vitrine da loja" width={1080} height={1080} priority />
-            <div className="hero-wash" />
+            <figure className="hv hv-main">
+              <Image src="/img/colar-vitrine-2.webp" alt="Vitrine de colar, pulseira, anel e brincos dourados" width={1080} height={1080} priority />
+            </figure>
+            <figure className="hv hv-l">
+              <Image src="/img/logo-parede.webp" alt="Parede iluminada com a marca Kátia Moura Joias" width={900} height={1200} priority />
+            </figure>
+            <figure className="hv hv-r">
+              <Image src="/img/colar-vitrine.webp" alt="Conjunto escultural prateado na vitrine da loja" width={1080} height={1080} priority />
+            </figure>
+          <div className="hero-wash" />
           </div>
           <h2 className="hero-title">
             <span className="ln"><span>Joias</span></span>
@@ -75,6 +81,14 @@ export default function Home() {
           <span className="bracket hero-note">Bom Jesus<br />Piauí</span>
           <h1 className="hero-word" aria-label="Kátia"><Word text="Kátia" /></h1>
         </section>
+
+        <div className="faixa" aria-hidden="true">
+          <div className="faixa-track">
+            {[0, 1].map((k) => (
+              <span key={k}>Joias ✦ Semijoias ✦ Relógios ✦ Body piercing ✦ Presentes ✦ Lobuloplastia ✦&nbsp;</span>
+            ))}
+          </div>
+        </div>
 
         <section id="sobre" className="sobre">
           <span className="bracket" data-reveal>[ Sobre ]</span>
